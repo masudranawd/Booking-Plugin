@@ -1,0 +1,631 @@
+/* ==========================================================================
+   Advanced Appointment Booking — Public Styles
+   ========================================================================== */
+
+/* ---- CSS Variables / Default Theme ------------------------------------ */
+.aab-wrapper {
+	--aab-primary:    #4F46E5;
+	--aab-secondary:  #22C55E;
+	--aab-bg:         #FFFFFF;
+	--aab-text:       #111827;
+	--aab-muted:      #6B7280;
+	--aab-border:     #E5E7EB;
+	--aab-radius:     12px;
+	--aab-font:       'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--aab-shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+	--aab-shadow-md:  0 4px 16px rgba(0,0,0,.10);
+	--aab-shadow-lg:  0 8px 32px rgba(0,0,0,.12);
+	--aab-transition: 200ms ease;
+
+	font-family: var(--aab-font);
+	color: var(--aab-text);
+	background: var(--aab-bg);
+	border-radius: var(--aab-radius);
+	padding: 32px;
+	box-shadow: var(--aab-shadow-md);
+	box-sizing: border-box;
+	position: relative;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+/* ---- Themes ------------------------------------------------------------ */
+
+/* Minimal White */
+.aab-theme-minimal_white {
+	--aab-primary:   #1F2937;
+	--aab-secondary: #4F46E5;
+	--aab-bg:        #FFFFFF;
+	--aab-text:      #111827;
+	--aab-border:    #E5E7EB;
+	box-shadow: none;
+	border: 1px solid var(--aab-border);
+}
+
+/* Green Clinic */
+.aab-theme-green_clinic {
+	--aab-primary:   #059669;
+	--aab-secondary: #0EA5E9;
+	--aab-bg:        #F0FDF4;
+	--aab-text:      #064E3B;
+}
+
+/* Dark Mode Pro */
+.aab-theme-dark_mode {
+	--aab-primary:   #818CF8;
+	--aab-secondary: #34D399;
+	--aab-bg:        #111827;
+	--aab-text:      #F9FAFB;
+	--aab-muted:     #9CA3AF;
+	--aab-border:    #374151;
+}
+
+/* ---- Compact Mode ----------------------------------------------------- */
+.aab-compact { padding: 20px; }
+.aab-compact .aab-step-title { font-size: 16px; }
+.aab-compact .aab-service-card { padding: 12px; }
+
+/* ---- Widget Title ------------------------------------------------------ */
+.aab-widget-title {
+	margin: 0 0 24px;
+	font-size: 24px;
+	font-weight: 800;
+	color: var(--aab-text);
+	line-height: 1.2;
+}
+
+/* ---- Progress Bar ------------------------------------------------------ */
+.aab-progress-bar {
+	display: flex;
+	align-items: center;
+	margin-bottom: 32px;
+	gap: 0;
+}
+
+.aab-progress-step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+	cursor: default;
+}
+
+.aab-progress-dot {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--aab-border);
+	color: var(--aab-muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+	transition: background var(--aab-transition), color var(--aab-transition);
+}
+
+.aab-progress-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--aab-muted);
+	text-transform: uppercase;
+	letter-spacing: .5px;
+	white-space: nowrap;
+	transition: color var(--aab-transition);
+}
+
+.aab-progress-step.is-active .aab-progress-dot {
+	background: var(--aab-primary);
+	color: #fff;
+	box-shadow: 0 0 0 4px rgba(79,70,229,.15);
+}
+
+.aab-progress-step.is-active .aab-progress-label { color: var(--aab-primary); }
+
+.aab-progress-step.is-done .aab-progress-dot {
+	background: var(--aab-secondary);
+	color: #fff;
+}
+
+.aab-progress-line {
+	flex: 1;
+	height: 2px;
+	background: var(--aab-border);
+	margin: 0 4px;
+	margin-bottom: 18px;
+	transition: background var(--aab-transition);
+}
+
+.aab-progress-line.is-done { background: var(--aab-secondary); }
+
+/* ---- Steps ------------------------------------------------------------ */
+.aab-step { display: none; }
+.aab-step.is-active { display: block; }
+
+.aab-step-title {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--aab-text);
+	margin: 0 0 20px;
+}
+
+/* ---- Step 1: Services ------------------------------------------------- */
+.aab-services-search { margin-bottom: 16px; }
+
+.aab-search-input {
+	width: 100%;
+	padding: 10px 16px;
+	border: 1px solid var(--aab-border);
+	border-radius: var(--aab-radius);
+	font-size: 14px;
+	color: var(--aab-text);
+	background: var(--aab-bg);
+	outline: none;
+	transition: border-color var(--aab-transition), box-shadow var(--aab-transition);
+}
+
+.aab-search-input:focus {
+	border-color: var(--aab-primary);
+	box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+.aab-services-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+}
+
+.aab-services-grid[data-columns="1"] { grid-template-columns: 1fr; }
+.aab-services-grid[data-columns="3"] { grid-template-columns: repeat(3, 1fr); }
+
+/* Category heading */
+.aab-service-category {
+	grid-column: 1 / -1;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--aab-muted);
+	padding: 4px 0;
+	border-bottom: 1px solid var(--aab-border);
+	margin-bottom: 4px;
+}
+
+/* Service card */
+.aab-service-card {
+	border: 2px solid var(--aab-border);
+	border-radius: var(--aab-radius);
+	padding: 16px;
+	cursor: pointer;
+	transition: border-color var(--aab-transition), box-shadow var(--aab-transition), transform var(--aab-transition);
+	background: var(--aab-bg);
+	position: relative;
+	overflow: hidden;
+}
+
+.aab-service-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 4px;
+	height: 100%;
+	background: var(--aab-card-color, var(--aab-primary));
+	border-radius: 0;
+}
+
+.aab-service-card:hover {
+	border-color: var(--aab-primary);
+	box-shadow: var(--aab-shadow-md);
+	transform: translateY(-1px);
+}
+
+.aab-service-card.is-selected {
+	border-color: var(--aab-primary);
+	background: color-mix(in srgb, var(--aab-primary) 5%, var(--aab-bg));
+	box-shadow: 0 0 0 3px rgba(79,70,229,.15);
+}
+
+/* Card styles */
+.aab-card-flat .aab-service-card        { box-shadow: none; }
+.aab-card-glass .aab-service-card       { backdrop-filter: blur(8px); background: rgba(255,255,255,.7); }
+.aab-card-border .aab-service-card      { box-shadow: none; }
+
+.aab-service-card-name {
+	font-weight: 700;
+	font-size: 15px;
+	margin-bottom: 6px;
+	color: var(--aab-text);
+}
+
+.aab-service-card-desc {
+	font-size: 13px;
+	color: var(--aab-muted);
+	margin-bottom: 12px;
+	line-height: 1.5;
+}
+
+.aab-service-card-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.aab-service-card-duration,
+.aab-service-card-price {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.aab-service-card-price { color: var(--aab-primary); }
+
+.aab-selected-check {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--aab-primary);
+	color: #fff;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+}
+
+.aab-service-card.is-selected .aab-selected-check { display: flex; }
+
+/* ---- Step 2: Date & Time ---------------------------------------------- */
+.aab-datetime-wrapper {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+}
+
+.aab-calendar-container .aab-date-picker {
+	width: 100%;
+	padding: 10px 14px;
+	border: 1px solid var(--aab-border);
+	border-radius: var(--aab-radius);
+	font-size: 14px;
+	color: var(--aab-text);
+	background: var(--aab-bg);
+	cursor: pointer;
+	outline: none;
+}
+
+.aab-calendar-container .aab-date-picker:focus {
+	border-color: var(--aab-primary);
+	box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+.aab-slots-container h4 {
+	font-size: 13px;
+	font-weight: 600;
+	margin: 0 0 12px;
+	color: var(--aab-muted);
+	text-transform: uppercase;
+	letter-spacing: .5px;
+}
+
+.aab-slots-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+}
+
+.aab-slot-btn {
+	padding: 8px 4px;
+	border: 1px solid var(--aab-border);
+	border-radius: 8px;
+	background: var(--aab-bg);
+	color: var(--aab-text);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-align: center;
+	transition: border-color var(--aab-transition), background var(--aab-transition), color var(--aab-transition);
+}
+
+.aab-slot-btn:hover {
+	border-color: var(--aab-primary);
+	color: var(--aab-primary);
+}
+
+.aab-slot-btn.is-selected {
+	background: var(--aab-primary);
+	border-color: var(--aab-primary);
+	color: #fff;
+}
+
+.aab-slots-placeholder {
+	font-size: 13px;
+	color: var(--aab-muted);
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+/* ---- Step 3: Customer Form -------------------------------------------- */
+.aab-form-fields { display: flex; flex-direction: column; gap: 16px; }
+
+.aab-form-field { display: flex; flex-direction: column; gap: 6px; }
+
+.aab-field-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--aab-text);
+}
+
+.aab-required { color: #EF4444; margin-left: 2px; }
+
+.aab-field-input {
+	padding: 10px 14px;
+	border: 1px solid var(--aab-border);
+	border-radius: var(--aab-radius);
+	font-size: 14px;
+	color: var(--aab-text);
+	background: var(--aab-bg);
+	font-family: var(--aab-font);
+	outline: none;
+	transition: border-color var(--aab-transition), box-shadow var(--aab-transition);
+	width: 100%;
+}
+
+.aab-field-input:focus {
+	border-color: var(--aab-primary);
+	box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+.aab-field-input.aab-error { border-color: #EF4444; }
+
+.aab-textarea { resize: vertical; min-height: 96px; }
+
+.aab-radio-group,
+.aab-checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+
+.aab-radio-label,
+.aab-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+/* ---- Step 4: Summary -------------------------------------------------- */
+.aab-summary { display: flex; flex-direction: column; gap: 16px; }
+
+.aab-summary-section {
+	border: 1px solid var(--aab-border);
+	border-radius: var(--aab-radius);
+	overflow: hidden;
+}
+
+.aab-summary-section-header {
+	background: color-mix(in srgb, var(--aab-primary) 8%, var(--aab-bg));
+	padding: 10px 16px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.aab-summary-section-title {
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .6px;
+	color: var(--aab-primary);
+}
+
+.aab-summary-edit-btn {
+	font-size: 12px;
+	color: var(--aab-primary);
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-weight: 600;
+	padding: 0;
+	text-decoration: underline;
+}
+
+.aab-summary-body { padding: 12px 16px; }
+
+.aab-summary-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding: 4px 0;
+	font-size: 14px;
+	gap: 16px;
+}
+
+.aab-summary-row-label { color: var(--aab-muted); flex-shrink: 0; }
+.aab-summary-row-value { font-weight: 600; text-align: right; }
+
+/* ---- Success Screen --------------------------------------------------- */
+.aab-step-success {
+	text-align: center;
+	padding: 40px 24px;
+}
+
+.aab-success-icon { font-size: 64px; line-height: 1; margin-bottom: 16px; }
+
+.aab-success-title {
+	font-size: 24px;
+	font-weight: 800;
+	color: var(--aab-text);
+	margin: 0 0 12px;
+}
+
+.aab-success-message {
+	font-size: 16px;
+	color: var(--aab-muted);
+	line-height: 1.6;
+	margin: 0 0 12px;
+}
+
+.aab-success-ref {
+	display: inline-block;
+	background: color-mix(in srgb, var(--aab-primary) 10%, var(--aab-bg));
+	color: var(--aab-primary);
+	padding: 8px 20px;
+	border-radius: 20px;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+/* ---- Navigation ------------------------------------------------------- */
+.aab-navigation {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid var(--aab-border);
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+.aab-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 12px 28px;
+	font-size: 14px;
+	font-weight: 700;
+	font-family: var(--aab-font);
+	cursor: pointer;
+	border: 2px solid transparent;
+	border-radius: var(--aab-radius);
+	transition: background var(--aab-transition), color var(--aab-transition),
+	            border-color var(--aab-transition), box-shadow var(--aab-transition),
+	            transform var(--aab-transition), opacity var(--aab-transition);
+	outline: none;
+	white-space: nowrap;
+}
+
+.aab-btn:active { transform: scale(.98); }
+
+.aab-btn-primary {
+	background: var(--aab-primary);
+	color: #fff;
+	border-color: var(--aab-primary);
+}
+
+.aab-btn-primary:hover {
+	box-shadow: 0 4px 12px rgba(79,70,229,.35);
+	filter: brightness(1.08);
+}
+
+.aab-btn-primary:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+.aab-btn-secondary {
+	background: transparent;
+	color: var(--aab-text);
+	border-color: var(--aab-border);
+}
+
+.aab-btn-secondary:hover { border-color: var(--aab-text); }
+
+/* Button shape variants */
+.aab-btn-rounded .aab-btn { border-radius: var(--aab-radius); }
+.aab-btn-square   .aab-btn { border-radius: 4px; }
+.aab-btn-pill     .aab-btn { border-radius: 100px; }
+
+/* ---- Status / Error --------------------------------------------------- */
+.aab-status-message {
+	margin-top: 16px;
+	padding: 12px 16px;
+	border-radius: var(--aab-radius);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.aab-status-message.aab-error   { background: #FEE2E2; color: #991B1B; }
+.aab-status-message.aab-success { background: #D1FAE5; color: #065F46; }
+
+.aab-field-error {
+	font-size: 12px;
+	color: #EF4444;
+	margin-top: 4px;
+}
+
+/* ---- Loading spinner -------------------------------------------------- */
+.aab-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40px;
+	color: var(--aab-muted);
+	font-size: 14px;
+	gap: 10px;
+}
+
+.aab-loading::before {
+	content: '';
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--aab-border);
+	border-top-color: var(--aab-primary);
+	border-radius: 50%;
+	animation: aab-spin .7s linear infinite;
+	flex-shrink: 0;
+}
+
+@keyframes aab-spin { to { transform: rotate(360deg); } }
+
+/* ---- Vertical step layout --------------------------------------------- */
+.aab-layout-vertical .aab-progress-bar {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	width: 180px;
+	float: left;
+	margin-right: 32px;
+	margin-bottom: 0;
+}
+
+.aab-layout-vertical .aab-progress-step { flex-direction: row; align-items: center; gap: 12px; }
+.aab-layout-vertical .aab-progress-label { font-size: 13px; }
+
+.aab-layout-vertical .aab-progress-line {
+	width: 2px;
+	height: 24px;
+	margin: 0 17px;
+	flex: none;
+}
+
+/* ---- Flatpickr custom theming ----------------------------------------- */
+.flatpickr-calendar {
+	border-radius: var(--aab-radius) !important;
+	box-shadow: var(--aab-shadow-lg) !important;
+	font-family: var(--aab-font) !important;
+	border: 1px solid var(--aab-border) !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+	background: var(--aab-primary) !important;
+	border-color: var(--aab-primary) !important;
+}
+
+.flatpickr-day.today { border-bottom-color: var(--aab-primary) !important; }
+
+/* ---- Responsive ------------------------------------------------------- */
+@media ( max-width: 640px ) {
+	.aab-wrapper         { padding: 20px 16px; }
+	.aab-datetime-wrapper { grid-template-columns: 1fr; }
+	.aab-services-grid   { grid-template-columns: 1fr !important; }
+	.aab-slots-grid      { grid-template-columns: repeat(4, 1fr); }
+	.aab-progress-label  { display: none; }
+	.aab-layout-vertical .aab-progress-bar { float: none; width: 100%; flex-direction: row; margin-bottom: 24px; }
+	.aab-layout-vertical .aab-progress-step { flex-direction: column; }
+	.aab-layout-vertical .aab-progress-line { width: auto; height: 2px; flex: 1; margin: 0 4px 18px; }
+}

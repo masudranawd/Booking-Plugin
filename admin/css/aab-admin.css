@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Advanced Appointment Booking — Admin Styles
+   ========================================================================== */
+
+:root {
+	--aab-admin-primary:  #4F46E5;
+	--aab-admin-success:  #22C55E;
+	--aab-admin-danger:   #EF4444;
+	--aab-admin-warning:  #F59E0B;
+	--aab-admin-gray-50:  #F9FAFB;
+	--aab-admin-gray-100: #F3F4F6;
+	--aab-admin-gray-200: #E5E7EB;
+	--aab-admin-gray-700: #374151;
+	--aab-admin-gray-900: #111827;
+	--aab-admin-radius:   8px;
+}
+
+/* Layout */
+.aab-admin-wrap { max-width: 1200px; }
+
+.aab-admin-heading {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 24px;
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--aab-admin-gray-900);
+}
+
+/* Stats Grid */
+.aab-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.aab-stat-card {
+	background: #fff;
+	border: 1px solid var(--aab-admin-gray-200);
+	border-radius: var(--aab-admin-radius);
+	padding: 24px;
+	text-align: center;
+	box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.aab-stat-number {
+	display: block;
+	font-size: 40px;
+	font-weight: 800;
+	color: var(--aab-admin-primary);
+	line-height: 1;
+}
+
+.aab-stat-label {
+	display: block;
+	margin-top: 8px;
+	font-size: 13px;
+	color: #6B7280;
+}
+
+.aab-stat-pending .aab-stat-number { color: var(--aab-admin-warning); }
+.aab-stat-today .aab-stat-number   { color: var(--aab-admin-success); }
+
+/* Card */
+.aab-card {
+	background: #fff;
+	border: 1px solid var(--aab-admin-gray-200);
+	border-radius: var(--aab-admin-radius);
+	padding: 24px;
+	margin-bottom: 24px;
+	box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.aab-card h2 { margin-top: 0; font-size: 16px; font-weight: 700; }
+
+/* Status badges */
+.aab-status-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .4px;
+}
+
+.aab-status-pending   { background: #FEF3C7; color: #92400E; }
+.aab-status-confirmed { background: #D1FAE5; color: #065F46; }
+.aab-status-completed { background: #DBEAFE; color: #1E40AF; }
+.aab-status-cancelled { background: #FEE2E2; color: #991B1B; }
+
+/* Filter tabs */
+.aab-filter-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 16px;
+	border-bottom: 2px solid var(--aab-admin-gray-200);
+	padding-bottom: 0;
+}
+
+.aab-tab {
+	display: inline-block;
+	padding: 8px 16px;
+	text-decoration: none;
+	color: #6B7280;
+	font-size: 14px;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+	transition: color .15s, border-color .15s;
+}
+
+.aab-tab:hover      { color: var(--aab-admin-primary); }
+.aab-tab-active     { color: var(--aab-admin-primary); border-bottom-color: var(--aab-admin-primary); font-weight: 600; }
+
+/* Settings tabs */
+.aab-settings-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 20px;
+}
+
+.aab-settings-tab {
+	padding: 8px 20px;
+	background: var(--aab-admin-gray-100);
+	border: 1px solid var(--aab-admin-gray-200);
+	border-radius: var(--aab-admin-radius);
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--aab-admin-gray-700);
+	transition: background .15s, color .15s;
+}
+
+.aab-settings-tab:hover   { background: var(--aab-admin-gray-200); }
+.aab-settings-tab.is-active {
+	background: var(--aab-admin-primary);
+	color: #fff;
+	border-color: var(--aab-admin-primary);
+}
+
+.aab-settings-panel { display: none; }
+.aab-settings-panel.is-active { display: block; }
+
+/* Save status */
+.aab-save-status {
+	font-size: 13px;
+	font-weight: 600;
+	margin-top: 8px;
+	min-height: 20px;
+}
+.aab-save-status.success { color: var(--aab-admin-success); }
+.aab-save-status.error   { color: var(--aab-admin-danger); }
+
+/* Modal */
+.aab-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.aab-modal-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0,0,0,.5);
+}
+
+.aab-modal-content {
+	position: relative;
+	background: #fff;
+	border-radius: 12px;
+	padding: 32px;
+	width: 100%;
+	max-width: 560px;
+	max-height: 90vh;
+	overflow-y: auto;
+	box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.aab-modal-close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	background: none;
+	border: none;
+	font-size: 24px;
+	cursor: pointer;
+	color: #9CA3AF;
+	line-height: 1;
+	padding: 0;
+}
+.aab-modal-close:hover { color: var(--aab-admin-gray-900); }
+
+.aab-modal-content h2 { margin: 0 0 24px; font-size: 18px; font-weight: 700; }
+
+/* Form rows */
+.aab-form-row        { margin-bottom: 16px; }
+.aab-form-row label  { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+.aab-form-row input[type="text"],
+.aab-form-row input[type="email"],
+.aab-form-row input[type="number"],
+.aab-form-row select,
+.aab-form-row textarea {
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid var(--aab-admin-gray-200);
+	border-radius: var(--aab-admin-radius);
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.aab-form-row-2col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.aab-form-actions {
+	display: flex;
+	gap: 8px;
+	padding-top: 16px;
+	border-top: 1px solid var(--aab-admin-gray-200);
+	margin-top: 16px;
+}
+
+/* Sortable */
+.aab-drag-handle {
+	cursor: grab;
+	font-size: 18px;
+	color: #9CA3AF;
+	user-select: none;
+}
+.aab-drag-handle:active { cursor: grabbing; }
+.ui-sortable-helper { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+
+/* Badges */
+.aab-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+.aab-badge-yes { background: #D1FAE5; color: #065F46; }
+.aab-badge-no  { background: var(--aab-admin-gray-100); color: #6B7280; }
+
+/* Color dot */
+.aab-color-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	margin-right: 6px;
+	vertical-align: middle;
+	border: 1px solid rgba(0,0,0,.1);
+}
+
+/* Tables */
+.aab-bookings-table .aab-status-select {
+	border: 1px solid var(--aab-admin-gray-200);
+	border-radius: 4px;
+	padding: 2px 6px;
+	font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.aab-stats-grid      { grid-template-columns: 1fr; }
+	.aab-form-row-2col   { grid-template-columns: 1fr; }
+	.aab-modal-content   { margin: 16px; max-width: none; }
+}
